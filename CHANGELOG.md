@@ -5,6 +5,10 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed
+
+- The GitHub Actions workflow. The same checks run locally: `make test-all` and `make docs-check`.
+
 ### Fixed
 
 - WAP pins reference snapshots as well as candidates; custom SQL dependencies can be declared explicitly,

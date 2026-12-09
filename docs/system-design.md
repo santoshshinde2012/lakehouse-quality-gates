@@ -86,7 +86,7 @@ snapshots carry the problem.
 | G1 | Block promotion of a layer that violates its contract | 100% of injected blocking defects block the right gate ([accuracy](benchmarks/results.md#detection-accuracy)) |
 | G2 | Never block clean data | 0 false blocks on clean batches at every scale |
 | G3 | Cheap enough to run after every layer | Gate p95 well inside the latency budget in [section 3.2](#32-non-functional-slos) |
-| G4 | Contracts as reviewable code | Plain Soda contract YAML per dataset, in git, validated in CI |
+| G4 | Contracts as reviewable code | Plain Soda contract YAML per dataset, in git, validated by `make test-all` |
 | G5 | Same contracts on every engine | One contract file runs on DuckDB and Trino unchanged |
 | G6 | Zero changes to `local-data-lakehouse` | Referenced by path; its git tree stays clean |
 | G7 | Explainable outcomes | Every block names the contract, column, check and metric |
@@ -116,7 +116,7 @@ snapshots carry the problem.
 | F6 | Notify on problems (console always, Slack incoming webhook when configured) |
 | F7 | Airflow DAG with a gate after every layer and a demo switch that injects a bad batch |
 | F8 | Contract variables overridable per run (`--set MAX_ORDER_AMOUNT=50000`) |
-| F9 | Validate contract syntax without data (`soda-dq validate`), runnable in CI |
+| F9 | Validate contract syntax without data (`soda-dq validate`), runnable on its own |
 
 ### 3.2 Non-functional (SLOs)
 
@@ -128,7 +128,7 @@ snapshots carry the problem.
 | N4 | Memory | Gate client peak RSS ≤ 2 GiB at 5M orders (fits the 8 GiB Docker VM next to Spark and Trino) | **Met**: 685 MiB host, 690 MiB container at 5M |
 | N5 | Availability | A gate that cannot run **blocks** (fail closed); no silent pass | By design: execution errors and NOT_EVALUATED block |
 | N6 | Security | No long-lived storage keys; non-root, read-only container; secrets never logged | [Security](architecture/security.md) |
-| N7 | Portability | One contract set for every engine; Python 3.12; macOS and Linux | CI on Ubuntu, live runs on macOS |
+| N7 | Portability | One contract set for every engine; Python 3.12; macOS and Linux | Checks run locally on macOS; the image build is checked in Docker |
 | N8 | Maintainability | `ruff`, `mypy --strict`, ≥ 95% line coverage | 359 tests at 97% coverage |
 
 ## 4. Background and tool selection
@@ -453,7 +453,7 @@ fast-forward branches (L7). Proof, with snapshot ids before and after a good and
 
 `make test-all` runs T0 and T1. Commands, expected output and pass criteria for every tier:
 [running and testing](guides/running-and-testing.md). Coverage: 359 tests in T0 and T1 plus 9 live and full tests,
-97% line coverage of `soda_lakehouse_dq`. CI also builds the image and runs the demo gates inside it.
+97% line coverage of `soda_lakehouse_dq`. The runner image is built from `docker/Dockerfile`; `soda-dq validate` and `soda-dq run` work inside it.
 
 ## 15. References
 

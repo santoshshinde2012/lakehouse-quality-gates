@@ -19,5 +19,5 @@ then comes back NOT_EVALUATED. We hit exactly that while building this.
 ## Consequences
 
 - One catalog-attach implementation (the repo's) and no duplicated credential logic.
-- The `duckdb-local` engine uses the same provider with a CSV-backed factory, so CI exercises the real
+- The `duckdb-local` engine uses the same provider with a CSV-backed factory, so the local test run exercises the real
   Soda and DuckDB code path.

@@ -26,8 +26,7 @@ What happens when a gate fails:
 
 - the gate task fails and the run stops, so the next layer is not built from bad data;
 - the console and, if configured, Slack say which checks failed and why;
-- `reports/` gets JSON (machine-readable), JUnit XML (CI test view) and Markdown (for humans, and the
-  GitHub step summary).
+- `reports/` gets JSON (machine-readable), JUnit XML (for test viewers) and Markdown (for humans).
 
 Bronze **warns** where silver **fails** because bronze is the raw record. The job of the bronze gate is to catch
 *structural* breakage early: schema drift, empty files, missing keys. Value rules are enforced once the
