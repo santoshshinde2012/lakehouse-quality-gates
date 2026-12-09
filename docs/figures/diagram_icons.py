@@ -1,4 +1,4 @@
-"""Original outline icons for article figures, authored on a 24-unit SVG grid.
+"""Original outline icons for the figures, authored on a 24-unit SVG grid.
 
 ICON_PATHS maps a name to (element tag, attribute dictionary) tuples. The drawing
 elements are unbranded, use no external assets, and can be rendered independently.
