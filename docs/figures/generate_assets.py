@@ -1,4 +1,4 @@
-"""Build article diagrams, benchmark plots, and a Markdown comparison table."""
+"""Build diagrams, benchmark plots, and a Markdown comparison table."""
 
 from __future__ import annotations
 
