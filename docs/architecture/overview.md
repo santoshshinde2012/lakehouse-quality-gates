@@ -28,13 +28,13 @@ flowchart LR
   AF["Airflow 3<br/><small>gated DAG</small>"]:::node
   LH[("local-data-lakehouse<br/><small>Spark, Iceberg, Lakekeeper, Trino</small>")]:::store
   SL(["Slack<br/><small>alerts</small>"]):::actor
-  CI["GitHub Actions<br/><small>lint, tests, demo gates</small>"]:::node
+  CI["Local checks<br/><small>make test-all: lint, tests, demo gates</small>"]:::node
   ENG -->|edits contracts| DQ
   AF -->|1. run Spark job| LH
   AF -->|2. run gate| DQ
   DQ -->|reads tables| LH
   DQ -->|warn or block| SL
-  CI -->|validates on push| DQ
+  CI -->|validates before merge| DQ
   USR -->|query gold| LH
   classDef node fill:#ffffff,stroke:#94a3b8,stroke-width:1px,color:#0f172a
   classDef store fill:#f1f5f9,stroke:#64748b,stroke-width:1px,color:#0f172a

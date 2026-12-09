@@ -7,11 +7,11 @@
 | Signal | Where | Use |
 |---|---|---|
 | Structured logs | structlog (`DQ_LOG_JSON=true` for JSON), events `dq.verify.start`, `dq.contract.verify`, `dq.verify.done`, `dq.gate.passed`, `dq.gate.passed_with_warnings`, `dq.gate.blocked`, `dq.medallion.blocked`, `dq.notify.failed` | Debugging, log shipping |
-| Gate reports | `reports/*.json`, `*.xml`, `*.md` | Audit trail per run; JUnit renders in CI |
+| Gate reports | `reports/*.json`, `*.xml`, `*.md` | Audit trail per run; JUnit works with any test viewer |
 | Iceberg history | `ops.dq_results` (check and execution records with run id, created at, pipeline, layer, engine, gate status, contract, dataset, check name and type, column, outcome) | Trend queries in Trino or DuckDB, e.g. failure rate per check per week |
 | Airflow | Task state, logs, durations | Gate latency per run, alert on task failure |
 | Alerts | Slack webhook (on warn or block) | Human triage (runbook) |
-| CI | Job summary with the Markdown reports, uploaded report artefacts | Contract changes are reviewed with their effect |
+| Local checks | The Markdown reports in `reports/` | Contract changes are reviewed with their effect |
 
 Suggested metrics when shipped to a metrics backend: `dq_gate_duration_seconds{layer,engine}`,
 `dq_gate_status_total{layer,status}`, `dq_check_failed_total{contract,check}`, derived from the JSON reports

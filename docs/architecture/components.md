@@ -272,7 +272,7 @@ tokens raise `ContractRenderError` (exit 2). Everything else is plain Soda synta
 |---|---|---|
 | `ResultSink` | `JsonFileSink` | `reports/<run>_<pipeline>_<layer>.json` (full report) |
 | `ResultSink` | `JUnitXmlSink` | JUnit XML: one test case per check (CI-native) |
-| `ResultSink` | `MarkdownSink` | Human summary; CI appends it to the job summary |
+| `ResultSink` | `MarkdownSink` | Human summary for the run |
 | `ResultSink` | `IcebergSink` | Appends one row per check to `ops.dq_results` through PyIceberg (`DQ_ICEBERG_SINK=true`) |
 | `Notifier` | `ConsoleNotifier` | Always on |
 | `Notifier` | `SlackWebhookNotifier` | HTTPS webhook only; by default only on warnings or blocks |

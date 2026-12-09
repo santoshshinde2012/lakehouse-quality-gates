@@ -60,7 +60,7 @@ each; a unit test fails if a setting is missing from it. Optional: `uv run pre-c
 | T3 | `full` | lakehouse Spark pipeline, Trino gates, the `ldl-soda` container, the Airflow good and bad runs | Docker (8 GB), `DQ_LDL_REPO_PATH` | `make e2e-full` | 17 to 30 min |
 | T4 | `full` (`-k wap`) | write-audit-publish: audit branches, the gate on the branch, fast-forward; CLI and Airflow, good and bad batch | Docker (8 GB), `DQ_LDL_REPO_PATH` | `make e2e-wap` | about 15 min |
 
-pytest selects T0 and T1 by default (`addopts = -m 'not live and not full'`); CI runs exactly those plus lint, mypy and
+pytest selects T0 and T1 by default (`addopts = -m 'not live and not full'`); `make test-all` runs exactly those plus lint, mypy and
 the docs checks. The `live` and `full` tests skip with the reason (for example `Lakekeeper is not reachable at
 http://localhost:8181`) when their part of the stack is not running, so `pytest -m "live or full"` is safe anywhere.
 
@@ -172,7 +172,7 @@ afterwards. `BENCH_OUT=dir` writes a run to its own folder so it never mixes wit
 | Task | Command | Notes |
 |---|---|---|
 | Refresh Mermaid copies and shared snippets in the Markdown | `make docs` | sources in `docs/diagrams/*.mmd` and the `region` / `include` markers |
-| Check links, anchors, markdownlint, Mermaid and snippet sync, duplicate prose | `make docs-check` | what CI runs |
+| Check links, anchors, markdownlint, Mermaid and snippet sync, duplicate prose | `make docs-check` | run it before you push |
 | Render the SVGs (gitignored) and parse every diagram | `make diagrams`, `make diagrams-check` | uses `npx @mermaid-js/mermaid-cli@11` |
 | Refresh verification artefacts | copy `reports/` output into `docs/results/<area>/` and update [results README](../results/README.md) | gate reports, e2e logs, coverage |
 | Benchmark summary | `make bench-report` | rewrites `summary.md` in `BENCH_OUT` |
