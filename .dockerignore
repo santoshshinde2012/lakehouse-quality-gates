@@ -7,7 +7,6 @@
 reports
 dist
 .env
-article
 docs
 tests
 benchmarks
