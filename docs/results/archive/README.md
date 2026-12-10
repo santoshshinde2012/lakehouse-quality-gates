@@ -1,6 +1,6 @@
 # Archive
 
-Superseded artefacts, kept so the history stays traceable. Nothing here is cited as current evidence.
+Superseded artifacts, kept so the history stays traceable. Nothing here is cited as current evidence.
 
 | File | Why it is here |
 |---|---|

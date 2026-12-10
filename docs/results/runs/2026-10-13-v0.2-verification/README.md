@@ -1,7 +1,7 @@
 # Component verification, 2026-10-13 (v0.2.1, commit `39b76a4`)
 
 Superseded as the latest run by the [fresh-clone run](../2026-10-13-fresh-clone/README.md), and kept because it holds every
-per-gate report. These are real artefacts from runs on macOS (arm64, Docker Desktop) on 2026-10-13, using Soda Core 4.26.0 and Python 3.12.
+per-gate report. These are real artifacts from runs on macOS (arm64, Docker Desktop) on 2026-10-13, using Soda Core 4.26.0 and Python 3.12.
 Every file in this folder was produced by the commands below; only this README was written by hand.
 Live runs used local-data-lakehouse (Lakekeeper Iceberg REST, RustFS, Spark 4.1.3, Trino 483, Airflow 3).
 

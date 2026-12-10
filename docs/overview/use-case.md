@@ -37,7 +37,7 @@ data has been cleaned.
 1. **Good batch.** `fixtures/good_batch` holds the repo's own sample CSVs. All 53 checks pass in all three
    layers.
 2. **Bad batch.** `fixtures/bad_batch` adds `orders_day3.csv` and two customers with injected defects (see
-   its README). Running each layer separately shows defence in depth:
+   its README). Running each layer separately shows defense in depth:
 
    | Layer | Blocked by | Warnings |
    |---|---|---|
@@ -54,5 +54,5 @@ data has been cleaned.
   the failing layer: each layer stays on an Iceberg audit branch until its gate passes, and `main` keeps the last
   good data. See [write-audit-publish](../architecture/write-audit-publish.md).
 - Soda's dedicated group-by and reconciliation check types, and percentage thresholds on `failed_rows`, need a
-  paid Soda licence. These contracts stay inside the free Soda Core: the gold-to-silver reconciliation is a SQL
+  paid Soda license. These contracts stay inside the free Soda Core: the gold-to-silver reconciliation is a SQL
   `metric` check.

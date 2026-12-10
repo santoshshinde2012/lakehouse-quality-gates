@@ -7,7 +7,7 @@
 
 | Document | What it covers |
 |---|---|
-| [Quality-gate landscape](quality-gates-landscape.md) | Licences, engine support and features of the candidate tools, scoring and the recommendation (13 Oct 2026) |
+| [Quality-gate landscape](quality-gates-landscape.md) | Licenses, engine support and features of the candidate tools, scoring and the recommendation (13 Oct 2026) |
 | [Scoring matrix (CSV)](quality-gates-matrix.csv) | The raw scores behind the landscape table |
 | [Tiny cross-tool benchmark](benchmark-tiny/README.md) | The same six checks in five tools on a small dataset |
 

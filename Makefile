@@ -36,7 +36,7 @@ help:
 	@echo "  make typecheck          mypy --strict"
 	@echo "  make test-unit          T0: unit tests (-m unit)"
 	@echo "  make test-integration   T1: real Soda verification on DuckDB + CSV fixtures"
-	@echo "  make test               T0+T1 with coverage (what CI runs)"
+	@echo "  make test               T0+T1 with coverage (the quick local gate)"
 	@echo "  make test-all           lint + typecheck + T0 + T1 + validate + demo"
 	@echo "  make check              lint + typecheck + test"
 	@echo "  make validate           parse every contract with Soda (no data access)"

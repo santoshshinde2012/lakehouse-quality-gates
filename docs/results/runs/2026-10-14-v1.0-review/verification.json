@@ -4,7 +4,7 @@
   "base_commit": "9cd3ed37870063ed1d4988ce53cd12232c8840f8",
   "branch": "codex/enterprise-verification",
   "source_was_working_tree": true,
-  "source_fingerprint_scope": "Final tracked and newly added source/documentation inputs; result archives and ignored article excluded",
+  "source_fingerprint_scope": "Final tracked and newly added source/documentation inputs; result archives and ignored local folders excluded",
   "source_files_sha256": {
     ".dockerignore": "4edf890954211cbdd83b270a4d109e34892d0b7226f94242f423f70d9d2a6188",
     ".editorconfig": "acdd296cc8a5a957cbb387e8a4726bbcf884f9ad41afd3b2ec71ce47d85182d3",

@@ -253,7 +253,7 @@ flowchart LR
 | Engine | Provider | How it connects | Dataset prefix |
 |---|---|---|---|
 | `duckdb` | `DuckDBProvider` | `lakehouse_client.duckdb_connect()` from the lakehouse repo: DuckDB `iceberg` extension, `ATTACH` to the Lakekeeper REST catalog with vended S3 credentials; Soda wraps the cursor (`from_existing_cursor`, ADR 0002) | `lakehouse_duckdb/<schema>/<table>` |
-| `duckdb-local` | `DuckDBProvider` + `LocalMedallionBuilder` | In-memory DuckDB built from CSVs with the same SQL as the Spark jobs (CI, demos) | same |
+| `duckdb-local` | `DuckDBProvider` + `LocalMedallionBuilder` | In-memory DuckDB built from CSVs with the same SQL as the Spark jobs (tests, demos) | same |
 | `trino` | `TrinoProvider` | `datasources/trino.yml` (soda-trino), Trino 483 Iceberg connector on the same catalog | `lakehouse_trino/lakehouse/<schema>/<table>` |
 
 The `ldl-soda` container is a runner, not an engine: it runs the `duckdb` engine inside `ldl-net`, with the `httplib`
@@ -271,7 +271,7 @@ tokens raise `ContractRenderError` (exit 2). Everything else is plain Soda synta
 | Port | Adapter | Output |
 |---|---|---|
 | `ResultSink` | `JsonFileSink` | `reports/<run>_<pipeline>_<layer>.json` (full report) |
-| `ResultSink` | `JUnitXmlSink` | JUnit XML: one test case per check (CI-native) |
+| `ResultSink` | `JUnitXmlSink` | JUnit XML: one test case per check (for test report viewers) |
 | `ResultSink` | `MarkdownSink` | Human summary for the run |
 | `ResultSink` | `IcebergSink` | Appends one row per check to `ops.dq_results` through PyIceberg (`DQ_ICEBERG_SINK=true`) |
 | `Notifier` | `ConsoleNotifier` | Always on |

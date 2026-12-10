@@ -1,4 +1,4 @@
-"""Summarise raw benchmark results into docs/results/benchmarks/summary.md (Markdown tables).
+"""Summarize raw benchmark results into docs/results/benchmarks/summary.md (Markdown tables).
 
 Percentiles use the nearest-rank method over the warm runs (5 per cell by default), so p95 over five
 samples is the slowest warm run. Cold is the first run after the seed.

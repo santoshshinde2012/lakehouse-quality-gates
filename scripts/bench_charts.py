@@ -26,7 +26,7 @@ BENCH = ROOT / "docs" / "results" / "benchmarks"
 BEGIN, END = "<!-- bench-charts:begin -->", "<!-- bench-charts:end -->"
 ENGINES = {"duckdb": "host DuckDB", "trino": "Trino", "container": "container (ldl-soda)"}
 LAYERS = ("bronze", "silver", "gold")
-COLOURS = "indigo, amber, teal"  # the order of plotColorPalette in docs/diagrams/THEME.md
+COLORS = "indigo, amber, teal"  # the order of plotColorPalette in docs/diagrams/THEME.md
 
 Row = dict[str, str]
 SHORT = {"duplicate_in_file": "dup in file", "future_timestamp": "future ts", "malformed_email": "bad email",
@@ -221,7 +221,7 @@ class Charts:
         take = (f"All three gates on host DuckDB take {num(self.medallion_p50(big, 'duckdb'))} s at {human(big)} orders "
                 f"(warm p50); Trino takes {num(ratio, 1)}x as long.")  # fmt: skip
         tbl = table(["orders", "layer", *[f"{v} p50 / p95 (cold)" for v in ENGINES.values()]], rows)
-        legend = f"Lines, in order {COLOURS}: {', '.join(ENGINES.values())}. Sum of the bronze, silver and gold warm p50."
+        legend = f"Lines, in order {COLORS}: {', '.join(ENGINES.values())}. Sum of the bronze, silver and gold warm p50."
         chart = xychart(self.theme, "All three gates vs orders, warm p50 (s)", x, "seconds", series)
         return section(
             "Gate latency vs batch size", take, legend + "\n\n" + chart, tbl, self.link("perf_raw.csv")
@@ -262,7 +262,7 @@ class Charts:
                 f"{num(peak(big, 'duckdb'), 0)} MiB (host DuckDB) at {human(big)}; Trino's client stays near "
                 f"{num(peak(big, 'trino'), 0)} MiB because the server does the work.")  # fmt: skip
         legend = (
-            f"Lines, in order {COLOURS}: {', '.join(ENGINES.values())}. Largest per-layer median peak RSS."
+            f"Lines, in order {COLORS}: {', '.join(ENGINES.values())}. Largest per-layer median peak RSS."
         )
         chart = xychart(self.theme, "Client peak memory vs orders (MiB)", x, "MiB", series)
         return section("Memory vs batch size", take, legend + "\n\n" + chart,

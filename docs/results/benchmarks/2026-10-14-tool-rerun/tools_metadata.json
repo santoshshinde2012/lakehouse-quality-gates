@@ -4,7 +4,7 @@
   "git_commit": "9fc4f5d7ec36702e8ca741fd4662bfd0911dfd15",
   "tracked_worktree_dirty": true,
   "harness_sha256": "bd08c208a734561a45432102d9d6209086a383fd0d7095dd9781d5719f8f5fb2",
-  "harness_snapshot": "article/verification/2026-10-14-tool-rerun/tools_logs/run_tools.py",
+  "harness_snapshot": "<results>/tools_logs/run_tools.py",
   "versions": {
     "soda-core": "4.27.0",
     "soda-duckdb": "4.27.0",
