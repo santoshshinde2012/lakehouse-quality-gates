@@ -10,7 +10,7 @@ subtitle: "Deep evaluation, October 2026 (v2: docs-verified + hands-on benchmark
 
 **Method:**
 
-1. Pulled licences, versions and activity live from the PyPI JSON API, the GitHub REST API and LICENSE files.
+1. Pulled licenses, versions and activity live from the PyPI JSON API, the GitHub REST API and LICENSE files.
 2. Read the official docs and release notes for each tool (URLs are given with each claim).
 3. Ran a hands-on benchmark on the box: 5 tools, the same silver.orders check set, DuckDB/Polars, one good batch and one bad batch (§4).
 
@@ -22,19 +22,19 @@ Where something couldn't be verified it is marked *unverified*. Numbers that wer
 
 **The recommendation is unchanged: keep Soda Core v4 and add Iceberg write-audit-publish (WAP).** The deeper pass did change three facts behind it.
 
-1. **Soda Core v4's licence is Elastic License 2.0**, read from the `LICENSE` file in `sodadata/soda-core` (PyPI only says "Proprietary"). ELv2 is source-available, not OSI. It forbids offering Soda as a managed service, which doesn't apply to an internal lakehouse. Trino support for contracts landed in Feb 2026 (soda-core PR #2585, merged 2026-02-27), and Spark support comes through `soda-sparkdf`. In the benchmark Soda had the fewest config lines among the declarative tools, the fastest run, and 100% correct verdicts.
+1. **Soda Core v4's license is Elastic License 2.0**, read from the `LICENSE` file in `sodadata/soda-core` (PyPI only says "Proprietary"). ELv2 is source-available, not OSI. It forbids offering Soda as a managed service, which doesn't apply to an internal lakehouse. Trino support for contracts landed in Feb 2026 (soda-core PR #2585, merged 2026-02-27), and Spark support comes through `soda-sparkdf`. In the benchmark Soda had the fewest config lines among the declarative tools, the fastest run, and 100% correct verdicts.
 2. **Trino 483 cannot run WAP's publish step.** It can *read* branches (`FOR VERSION AS OF 'branch'`, Trino 483 Iceberg connector docs). The connector PR that would have added `CREATE BRANCH`, `ALTER BRANCH … FAST FORWARD` and `INSERT INTO t@branch` (trinodb/trino #28464) was **closed without merging**, so these commands aren't in OSS Trino 483. Starburst Enterprise 476-e does ship them. **So WAP has to run on Spark:** set the table property `write.wap.enabled=true`, set `spark.wap.branch` (or write to `t.branch_audit`), then run `CALL system.fast_forward(table, 'main', 'audit')`. Trino and DuckDB only *audit* the branch.
 3. **DQOps is not OSI-licensed.** The server is under **Business Source License 1.1**; only the Python client on PyPI is Apache-2.0. Earlier I had wrongly classed it as Apache.
 
 **The best fully OSI path is still ODCS v3.2 + datacontract-cli 1.2.5 (MIT).** It is now verified to test Trino, DuckDB, Iceberg REST catalogs and Spark DataFrames. It reports only counts, though, so pair it with **Pointblank (MIT)** for failed-row extracts. **GX Core (Apache-2.0)** is the heavier but more feature-rich alternative.
 
-**Score change:** datacontract-cli + ODCS stays #1 at 82. Soda v4 is #2 at 76 (up from 74), because the benchmark confirmed its correctness and low setup effort. The ELv2 licence still costs it 12 points.
+**Score change:** datacontract-cli + ODCS stays #1 at 82. Soda v4 is #2 at 76 (up from 74), because the benchmark confirmed its correctness and low setup effort. The ELv2 license still costs it 12 points.
 
 ---
 
 ## 2. Verified capability matrix (open source / source-available)
 
-| Tool | Licence (verified) | Latest (date) | Trino | DuckDB | Spark | Iceberg | Contracts | Warn/fail tiers | Failed rows | Airflow gating |
+| Tool | License (verified) | Latest (date) | Trino | DuckDB | Spark | Iceberg | Contracts | Warn/fail tiers | Failed rows | Airflow gating |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Soda Core v4** | **ELv2** (LICENSE) | 4.27.0 (2026-10-13) | ✅ `soda-trino` (PR #2585, tested on a Trino Iceberg/S3 catalog) | ✅ `soda-duckdb` | ✅ `soda-sparkdf` (existing session) | via engines | ✅ YAML | ✅ `threshold.level: warn` | counts + *diagnostics warehouse* | Python `verify_contract_locally` → `is_ok` |
 | **datacontract-cli** | MIT (ODCS Apache-2.0) | 1.2.5 (2026-10-12) | ✅ `[trino]` (basic/JWT/OAuth2) | ✅ `[duckdb]` | ✅ DataFrame (programmatic) | ✅ `iceberg` server (REST catalog) | ✅ **ODCS v3.2 open standard** (Bitol / LF AI & Data) | `mustBe`/`mustBeLessThan` etc.; no warn tier exercised | ❌ counts only (verified) | CLI exit code 0/1 |
@@ -158,7 +158,7 @@ These runtimes are on tiny data and mostly measure import and setup cost. They a
 
 | Criterion | Weight |
 |---|---|
-| OSI licence | 20 |
+| OSI license | 20 |
 | Engine coverage (Iceberg/Trino/DuckDB/Spark) | 20 |
 | Contracts-as-code | 15 |
 | Airflow gating | 10 |
@@ -167,7 +167,7 @@ These runtimes are on tiny data and mostly measure import and setup cost. They a
 | Maturity | 10 |
 | Effort to adopt in this repo | 10 |
 
-**Licence scoring:** OSI scores 20; source-available (ELv2/BSL) scores 8, because internal use is allowed; proprietary SaaS scores 0.
+**License scoring:** OSI scores 20; source-available (ELv2/BSL) scores 8, because internal use is allowed; proprietary SaaS scores 0.
 
 | Tool | Lic 20 | Engines 20 | Contracts 15 | Airflow 10 | Rows 10 | Anomaly 5 | Maturity 10 | Effort 10 | **Total** |
 |---|---|---|---|---|---|---|---|---|---|
@@ -183,7 +183,7 @@ These runtimes are on tiny data and mostly measure import and setup cost. They a
 | DQOps | 8 | 18 | 8 | 4 | 8 | 5 | 5 | 2 | **58** |
 | Monte Carlo | 0 | 8 | 8 | 8 | 7 | 5 | 10 | 2 | **48** |
 
-\* datacontract-cli gets full marks for effort because a scripted conversion from the existing Soda contracts is mechanical (§7B). These are judgement scores built from the evidence above, not vendor benchmarks.
+\* datacontract-cli gets full marks for effort because a scripted conversion from the existing Soda contracts is mechanical (§7B). These are judgment scores built from the evidence above, not vendor benchmarks.
 
 ---
 
@@ -199,7 +199,7 @@ These runtimes are on tiny data and mostly measure import and setup cost. They a
 
 **Pros:** no contract rewrite; it closes ADR 0004; Soda has native referential, reconciliation and group-by checks.
 
-**Cons:** the ELv2 licence; failing rows need the diagnostics warehouse; anomaly detection is in Soda Cloud only; there's no Trino-side publish until OSS Trino merges branch DDL.
+**Cons:** the ELv2 license; failing rows need the diagnostics warehouse; anomaly detection is in Soda Cloud only; there's no Trino-side publish until OSS Trino merges branch DDL.
 
 **Effort:** **3–5 days**, as estimated:
 - Spark write changes and table properties: 1 d

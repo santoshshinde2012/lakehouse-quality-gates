@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "docs" / "diagrams"
-# README.md plus every Markdown page under docs/, except generated results and imported research artefacts.
+# README.md plus every Markdown page under docs/, except generated results and imported research artifacts.
 DOCS = (
     ROOT / "README.md",
     *sorted(

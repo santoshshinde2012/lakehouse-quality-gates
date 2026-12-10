@@ -124,7 +124,7 @@ flowchart TB
 **How to read it:**
 
 - Read left to right, following the data: **Sources → Lakehouse platform → Quality gates → Outputs**.
-- Indigo is this project (`soda-dq`); grey zones belong to `local-data-lakehouse` or are outputs.
+- Indigo is this project (`soda-dq`); gray zones belong to `local-data-lakehouse` or are outputs.
 - The red dotted path is a **block**: the gate fails, the Airflow task fails, nothing downstream runs.
 - Airflow (top) schedules every step: the Spark job of a layer, then that layer's gate.
 

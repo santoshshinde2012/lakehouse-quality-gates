@@ -44,12 +44,12 @@ A **check outcome** belongs to one check; a **gate status** belongs to the whole
 | **`dataset_root` token** | The `{{ dataset_root }}` placeholder in a contract's `dataset:` key, rendered per engine (ADR 0003) |
 | **Run id** | Unique id of one gate run, shared by all its reports |
 
-## Benchmark and licence terms
+## Benchmark and license terms
 
 | Term | Meaning |
 |---|---|
 | **p50 / p95** | Median / 95th percentile. With five runs, p95 (nearest rank) is the slowest run |
 | **Cold / warm run** | Cold: the first gate run after the data was written. Warm: the next five |
 | **RSS** | Resident set size: physical memory used by a process |
-| **ELv2** | Elastic License 2.0, the source-available licence of Soda Core v4 |
+| **ELv2** | Elastic License 2.0, the source-available license of Soda Core v4 |
 | **ODCS** | Open Data Contract Standard (Bitol, LF AI & Data) |

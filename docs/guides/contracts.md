@@ -78,7 +78,7 @@ Why bronze **warns** where silver **fails**: [use case](../overview/use-case.md#
 ## Check types available in the free Soda Core 4.26
 
 `schema, missing, invalid, duplicate, row_count, aggregate, metric, freshness, failed_rows` (as listed by
-Soda's own validator). `reconciliation` and `group_by` need a licence. The silver↔gold reconciliation
+Soda's own validator). `reconciliation` and `group_by` need a license. The silver↔gold reconciliation
 here is therefore written as a `metric` query.
 
 ## Declare SQL read dependencies

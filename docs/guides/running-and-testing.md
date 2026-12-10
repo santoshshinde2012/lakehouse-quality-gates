@@ -174,7 +174,7 @@ afterwards. `BENCH_OUT=dir` writes a run to its own folder so it never mixes wit
 | Refresh Mermaid copies and shared snippets in the Markdown | `make docs` | sources in `docs/diagrams/*.mmd` and the `region` / `include` markers |
 | Check links, anchors, markdownlint, Mermaid and snippet sync, duplicate prose | `make docs-check` | run it before you push |
 | Render the SVGs (gitignored) and parse every diagram | `make diagrams`, `make diagrams-check` | uses `npx @mermaid-js/mermaid-cli@11` |
-| Refresh verification artefacts | copy `reports/` output into `docs/results/<area>/` and update [results README](../results/README.md) | gate reports, e2e logs, coverage |
+| Refresh verification artifacts | copy `reports/` output into `docs/results/<area>/` and update [results README](../results/README.md) | gate reports, e2e logs, coverage |
 | Benchmark summary | `make bench-report` | rewrites `summary.md` in `BENCH_OUT` |
 
 ## Make targets

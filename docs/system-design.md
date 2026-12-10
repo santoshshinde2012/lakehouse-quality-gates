@@ -137,10 +137,10 @@ snapshots carry the problem.
 > **At a glance.** Soda Core v4 stays (score 76, ELv2). The OSI fallback is ODCS + datacontract-cli + Pointblank (score 82).
 
 A separate landscape study ([quality-gates landscape](research/quality-gates-landscape.md),
-13 Oct 2026) verified licences, versions and engine support from PyPI, GitHub and vendor docs, and ran the
+13 Oct 2026) verified licenses, versions and engine support from PyPI, GitHub and vendor docs, and ran the
 same six checks in five tools. The summary:
 
-| Tool | Licence (verified) | Trino | DuckDB | Spark | Contracts | Warn tier | Failed rows | Score /100 |
+| Tool | License (verified) | Trino | DuckDB | Spark | Contracts | Warn tier | Failed rows | Score /100 |
 |---|---|---|---|---|---|---|---|---|
 | datacontract-cli + ODCS v3.2 | MIT / Apache-2.0 | ✅ | ✅ | ✅ (DataFrame) | ODCS open standard | not exercised | counts only | **82** |
 | **Soda Core v4** (chosen) | **Elastic License 2.0** | ✅ `soda-trino` | ✅ `soda-duckdb` | ✅ `soda-sparkdf` | YAML contracts | ✅ | counts (rows via diagnostics warehouse) | **76** |
@@ -149,14 +149,14 @@ same six checks in five tools. The summary:
 | dbt + Elementary | Apache-2.0 | ✅ | ✅ | ✅ | model contracts | ✅ | `store_failures` | 71 |
 | Pandera | MIT | via Ibis | ✅ | ✅ | schema classes | ❌ | ✅ | 64 |
 
-Weights: OSI licence 20, engine coverage 20, contracts-as-code 15, Airflow gating 10, failed rows 10,
-anomaly detection 5, maturity 10, adoption effort 10. Licence scoring: OSI 20, source-available 8.
+Weights: OSI license 20, engine coverage 20, contracts-as-code 15, Airflow gating 10, failed rows 10,
+anomaly detection 5, maturity 10, adoption effort 10. License scoring: OSI 20, source-available 8.
 
 **Why Soda stays.** It was already adopted, it had the most compact declarative contracts and correct
 verdicts in the study, it has native referential (`valid_reference_data`), freshness, schema, duplicate and
 SQL metric checks with warn/fail tiers, and its Python API returns structured results that map cleanly to
-our domain. The licence (ELv2, source-available) forbids offering Soda as a managed service, which this
-project does not do; [ADR 0001](adr/0001-soda-core-v4-proprietary-licence.md) records the acceptance. The ELv2 licence is the main thing that costs Soda
+our domain. The license (ELv2, source-available) forbids offering Soda as a managed service, which this
+project does not do; [ADR 0001](adr/0001-soda-core-v4-proprietary-licence.md) records the acceptance. The ELv2 license is the main thing that costs Soda
 points, and the reason the OSI fallback exists.
 
 **OSI fallback.** ODCS v3.2 contracts tested by datacontract-cli, with Pointblank for failed-row extracts,
@@ -387,7 +387,7 @@ so missing rules remain a risk (failure mode 5 in [section 9](#9-reliability-and
 | 8 | Container killed (OOM) | Task fails | Airflow, exit code ≠ 0/1 | 3 | 1 | Measured RSS headroom ([resources](benchmarks/results.md#memory-vs-batch-size)); spill dir on tmpfs |
 | 9 | Clock skew | Freshness false block | freshness check | 2 | 1 | `BRONZE_MAX_AGE_HOURS` override |
 | 10 | Concurrent DAG runs | Layers rebuilt under a running gate | inconsistent results | 4 | 2 | One run at a time; WAP branches per run |
-| 11 | Soda licence change | Upgrade blocked | Licence review on upgrade | 3 | 2 | Pinned versions; OSI fallback behind the same port |
+| 11 | Soda license change | Upgrade blocked | License review on upgrade | 3 | 2 | Pinned versions; OSI fallback behind the same port |
 | 12 | Engine out of memory (Trino 1 GiB heap at 5M orders, measured) | Checks not evaluated | block, `EXCEEDED_LOCAL_MEMORY_LIMIT` in reasons | 3 | 3 | `make trino-heap` (4 GiB); DuckDB engine for large batches |
 
 ## 10. Scalability and capacity
@@ -403,7 +403,7 @@ first), are in [capacity planning](benchmarks/analysis.md#scaling).
 
 | Decision | Chosen | Alternatives | Why |
 |---|---|---|---|
-| Gate engine | Soda Core v4 | datacontract-cli + ODCS, GX Core, Pointblank, Pandera, dbt tests | [Section 4](#4-background-and-tool-selection): compact contracts, native referential checks, correct verdicts, fast; licence accepted for internal use |
+| Gate engine | Soda Core v4 | datacontract-cli + ODCS, GX Core, Pointblank, Pandera, dbt tests | [Section 4](#4-background-and-tool-selection): compact contracts, native referential checks, correct verdicts, fast; license accepted for internal use |
 | Where the gate runs | Separate container `ldl-soda`, triggered by Airflow | Inside the Spark job (`soda-sparkdf`), Airflow worker venv | Isolation (no dependency clash with Spark/Airflow), hardened image, same contracts on any engine |
 | Default engine | DuckDB on the host/container | Trino | No JVM, lowest latency at every measured scale ([latency](benchmarks/results.md#gate-latency-vs-batch-size)); Trino kept for parity and as the shared-cluster path |
 | DAG strategy | Sibling gated DAG | Patch the original DAG | Zero changes to `local-data-lakehouse` (G6, [ADR 0004](adr/0004-separate-gated-dag.md)) |
@@ -420,7 +420,7 @@ first), are in [capacity planning](benchmarks/analysis.md#scaling).
 | # | Limitation / risk | Impact | Plan |
 |---|---|---|---|
 | L1 | **Spark writes with `CREATE OR REPLACE` before the gate runs**: the gate stops promotion to the next layer but cannot hide the layer it checked | Readers of that layer see unaudited data until the gate fails and someone rolls back | **Resolved** in v1.0.0 by write-audit-publish ([section 13](#13-write-audit-publish)); still applies to the gate-after-write DAG `lakehouse_retail_medallion_dq` |
-| L2 | Soda Core v4 is ELv2, not OSI | Redistribution needs a licence review | Pinned; OSI fallback designed ([section 4](#4-background-and-tool-selection)) |
+| L2 | Soda Core v4 is ELv2, not OSI | Redistribution needs a license review | Pinned; OSI fallback designed ([section 4](#4-background-and-tool-selection)) |
 | L3 | No failing-row extracts without Soda's diagnostics warehouse | Triage needs a manual query ([runbook](guides/runbook.md#a-gate-blocked-triage) has them) | Pointblank or a SQL quarantine step |
 | L4 | Freshness and reference checks scan whole tables | Linear cost with table size ([capacity planning](benchmarks/analysis.md#scaling)) | Partition-scoped contracts with `filter` on the batch |
 | L5 | The scale benchmark builds layers with DuckDB, not Spark | Overhead ratios at scale use DuckDB build times | Spark reference measured at the sample size ([overhead](benchmarks/results.md#gate-overhead-against-the-spark-pipeline)) |
@@ -457,7 +457,7 @@ fast-forward branches (L7). Proof, with snapshot ids before and after a good and
 
 ## 15. References
 
-- Soda Core: <https://docs.soda.io/> · release notes <https://docs.soda.io/release-notes/soda-core> · licence <https://github.com/sodadata/soda-core/blob/main/LICENSE> · Trino support <https://github.com/sodadata/soda-core/pull/2585>
+- Soda Core: <https://docs.soda.io/> · release notes <https://docs.soda.io/release-notes/soda-core> · license <https://github.com/sodadata/soda-core/blob/main/LICENSE> · Trino support <https://github.com/sodadata/soda-core/pull/2585>
 - Apache Iceberg branching: <https://iceberg.apache.org/docs/latest/branching/> · Spark procedures <https://iceberg.apache.org/docs/latest/spark-procedures/> · WAP branch issue <https://github.com/apache/iceberg/issues/11528> · PR <https://github.com/apache/iceberg/pull/15917>
 - Trino Iceberg connector: <https://trino.io/docs/current/connector/iceberg.html> · branch DDL PR (closed) <https://github.com/trinodb/trino/pull/28464>
 - Lakekeeper: <https://docs.lakekeeper.io/docs/latest/table-maintenance/>

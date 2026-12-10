@@ -200,7 +200,7 @@ flowchart LR
 
 **How to read it:**
 
-- Read left to right. Any of the blocking conditions in the grey box **blocks** (exit code 1).
+- Read left to right. Any of the blocking conditions in the gray box **blocks** (exit code 1).
 - The gate **fails closed**: no contracts, an execution error or a not-evaluated check all block by default.
 - Warnings pass unless `DQ_FAIL_ON_WARN=true`. The only other override is `DQ_ALLOW_NOT_EVALUATED=true` (plus `allow_empty`, in code only).
 - The policy evaluates every rule and reports **all** reasons, not just the first one.

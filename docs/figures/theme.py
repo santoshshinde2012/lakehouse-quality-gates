@@ -1,4 +1,4 @@
-"""Shared colours and sizes for the figures, so every script draws from one palette."""
+"""Shared colors and sizes for the figures, so every script draws from one palette."""
 
 from __future__ import annotations
 

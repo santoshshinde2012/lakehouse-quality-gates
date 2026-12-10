@@ -44,7 +44,7 @@ Terms are defined once in the [glossary](overview/glossary.md); measured evidenc
 | [Components](architecture/components.md) | Code architecture, modules, domain model, ports and adapters, engines, sinks, errors |
 | [Data flow](architecture/data-flow.md) | Medallion gates, gate policy, gate run sequence, Airflow DAG, data model |
 | [Deployment](architecture/deployment.md) | Containers, ports, profiles and the runner image |
-| [Security](architecture/security.md) | Credentials, container hardening, secrets, licence |
+| [Security](architecture/security.md) | Credentials, container hardening, secrets, license |
 | [Observability](architecture/observability.md) | Logs, reports, `ops.dq_results`, alerts |
 | [Write-audit-publish](architecture/write-audit-publish.md) | Implemented: each layer on an Iceberg audit branch, gated, then fast-forwarded to `main` |
 | [Design principles](architecture/design-principles.md) | SOLID mapped to real classes, typing, errors, configuration |
@@ -77,16 +77,16 @@ Terms are defined once in the [glossary](overview/glossary.md); measured evidenc
 |---|---|
 | [ADRs](adr/README.md) | Architecture decision records |
 | [Research](research/README.md) | The quality-gate tool landscape and scoring |
-| [Diagrams](diagrams/README.md) | Catalogue of every Mermaid source and the shared [theme](diagrams/THEME.md) |
+| [Diagrams](diagrams/README.md) | Catalog of every Mermaid source and the shared [theme](diagrams/THEME.md) |
 | [Verification results](results/README.md) | Every verified run, newest first, with date, commit, machine and the make target to reproduce it |
 | [Changelog](../CHANGELOG.md) | Release history |
 
 ## Conventions
 
-- Each fact lives on one page. The system design summarises and links; the focused pages hold the detail.
+- Each fact lives on one page. The system design summarizes and links; the focused pages hold the detail.
 - Text that must appear twice (the README quick start steps and the headline numbers) is written once as a region and copied
   by `make docs`; the tests fail if a copy is stale or if a line of prose is written twice by hand.
 - Every diagram is Mermaid, kept as one source file in [`diagrams/`](diagrams/README.md) and synced into the pages by
   `make diagrams`. `make diagrams-check` and the tests fail if a copy is stale.
 - Terms follow the [glossary](overview/glossary.md). Numbers come from [`results/`](results/README.md); pages link to the raw data.
-- `make docs-check` verifies every relative link and anchor; markdownlint runs in pre-commit and CI.
+- `make docs-check` verifies every relative link and anchor; markdownlint runs in pre-commit.

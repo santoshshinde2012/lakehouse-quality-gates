@@ -3,11 +3,11 @@
 Every diagram in this repo is a native Mermaid block that GitHub renders inline. The sources live in
 this folder as `.mmd` files. `make diagrams` copies them into `README.md` and every page under `docs/` that has a
 `<!-- diagram:NAME -->` marker; `make diagrams-check` (and `pytest`) fails if a copy is stale. The
-[catalogue](README.md) lists every diagram and where it is shown.
+[catalog](README.md) lists every diagram and where it is shown.
 
 ## Principles
 
-- **Restrained.** White and very light grey zones with thin slate borders. One accent, indigo, marks
+- **Restrained.** White and very light gray zones with thin slate borders. One accent, indigo, marks
   this project's components. Red is used only for *blocked*, green only for *pass*.
 - **System first.** The README hero shows systems and data flow, not classes. Code structure has its
   own diagram, and details go in tables below the diagrams, not inside boxes.
@@ -85,6 +85,6 @@ make diagrams-check  # stale-copy check + parse every source with mermaid-cli (n
 
 ## Charts (xychart-beta)
 
-The shared init also sets `xyChart` variables (white background, slate axes and a three-colour plot palette:
+The shared init also sets `xyChart` variables (white background, slate axes and a three-color plot palette:
 indigo `#4f46e5`, amber `#d97706`, teal `#0d9488`), so benchmark charts such as `10-scaling.mmd` use the
 same look as the flowcharts. Mermaid charts have no legend; name the series in the text under the chart.
